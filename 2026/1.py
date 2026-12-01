@@ -1,20 +1,21 @@
 from collections import defaultdict
 
 import pytest
-from typing import DefaultDict, Dict, List
+from typing import DefaultDict, List
 from aoc import day, get_num_input
 
 
-def inventory(input:List[int]) -> DefaultDict[int, int]:
-    inv : DefaultDict[int, int] = defaultdict(int)
+def inventory(input: List[int]) -> DefaultDict[int, int]:
+    inv: DefaultDict[int, int] = defaultdict(int)
     for item in input:
         inv[item] += 1
 
     return inv
 
+
 def part1(input: List[int]) -> int:
     inv = inventory(input)
-    sorted_dict = {key: value for key, 
+    sorted_dict = {key: value for key,
                    value in sorted(inv.items(), key=lambda item: item[1], reverse=True)}
     result = 1
     for i, item in enumerate(sorted_dict):
@@ -27,7 +28,7 @@ def part1(input: List[int]) -> int:
 
 def part2(input: List[int]) -> int:
     inv = inventory(input)
-    sorted_dict = {key: value for key, 
+    sorted_dict = {key: value for key,
                    value in sorted(inv.items(), key=lambda item: item[1])}
     result = 1
     for i, item in enumerate(sorted_dict):
