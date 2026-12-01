@@ -1,40 +1,31 @@
 from collections import defaultdict
+from functools import reduce
+from operator import mul
 
 import pytest
-from typing import DefaultDict, List
+from typing import DefaultDict, Dict, List
 from aoc import day, get_num_input
 
 
-def inventory(input: List[int]) -> DefaultDict[int, int]:
+def inventory(input: List[int], reverse: bool) -> Dict[int, int]:
     inv: DefaultDict[int, int] = defaultdict(int)
     for item in input:
         inv[item] += 1
 
-    return inv
+    return {key: value for key,
+            value in sorted(inv.items(), key=lambda item: item[1], reverse=reverse)}
 
 
 def part1(input: List[int]) -> int:
-    inv = inventory(input)
-    sorted_dict = {key: value for key,
-                   value in sorted(inv.items(), key=lambda item: item[1], reverse=True)}
-    result = 1
-    for i, item in enumerate(sorted_dict):
-        result *= item
-        if i == 2:
-            break
+    inv = inventory(input, True)
+    result = reduce(mul, list(inv.keys())[:3])
     print(f'Day {day()}, Part 1: {result}')
     return result
 
 
 def part2(input: List[int]) -> int:
-    inv = inventory(input)
-    sorted_dict = {key: value for key,
-                   value in sorted(inv.items(), key=lambda item: item[1])}
-    result = 1
-    for i, item in enumerate(sorted_dict):
-        result *= item
-        if i == 2:
-            break
+    inv = inventory(input, False)
+    result = reduce(mul, list(inv.keys())[:3])
     print(f'Day {day()}, Part 2: {result}')
     return result
 
