@@ -29,11 +29,10 @@ def part1(input: List[str]) -> int:
 
 def get_rotated_squares(x: int, y: int, input: List[str]) -> int:
     squares = 0
-    max_size = len(input[0]) - min(x, y)
     if input[y][x] == ".":
         return squares
-    for offset_x in range(1, max_size):
-        for offset_y in range(max_size):
+    for offset_x in range(1, len(input[0]) - x):
+        for offset_y in range(len(input[0]) - y):
             try:
                 if (
                     (x - offset_y) >= 0
