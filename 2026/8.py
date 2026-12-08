@@ -1,7 +1,8 @@
-import math
+from bisect import bisect_left
+from functools import cache
 
 import pytest
-from typing import List, Tuple
+from typing import Tuple
 from aoc import day
 
 
@@ -18,55 +19,37 @@ def part1(puzzle_input: Tuple[str, int, int]) -> str:
     return result
 
 
-def find_stride(idx, strides):
-    left = 1
-    right = len(strides) - 1
-    res = None
-    while True:
-        if right - left <= 1:
-            res = left
-            break
-        middle = (left + right) // 2
+def build_password_length_map(seed, start_pos, pass_length):
+    target_length = int(start_pos + pass_length)
+    total_length = len(seed)
+    n = 1
+    length_map = [total_length]
+    
+    while total_length < target_length:
+        total_length += n
+        length_map.append(total_length)
+        n += 1
 
-        if strides[middle] == idx:
-            res = middle
-            break
-        elif strides[middle] < idx:
-            left = middle
-        else:
-            right = middle
-    if strides[res] < idx:
-        return res + 1
-
-    return res
+    return length_map
 
 
-def char_at(seed, pos, strides):
-    if pos < len(seed):
-        return seed[pos]
-    post_seed_idx = pos - len(seed)
-    cur_stride = find_stride(post_seed_idx, strides)
-    if cur_stride == 1:
-        return seed[0]
-    in_stride_idx = (post_seed_idx - (strides[cur_stride - 1])) - 1
-    original_idx = cur_stride - in_stride_idx - 1
-    return char_at(seed, cur_stride - 1 + original_idx, strides)
+def get_password(seed, start_pos, pass_length, length_map):
+    password = ""
+    for i in range(pass_length):
+        char_pos = start_pos + i
+        while char_pos > len(seed):
+            step = bisect_left(length_map, char_pos)
+            char_pos = step + length_map[step] - char_pos
+        password += seed[char_pos-1]
+
+    return password
 
 
 def part2(puzzle_input: Tuple[str, int, int]) -> str:
     seed, start, length = puzzle_input
-    start += 10000000000000
-    result = ''
-    # calculate necessary step
-    num_chars = 0
-    i = 1
-    strides: List[int] = [None]
-    while num_chars < start + length:
-        num_chars = i * (i + 1) // 2
-        strides.append(num_chars - 1)
-        i += 1
-    for i in range(start-1, start+length-1):
-        result += char_at(seed, i, strides)
+    start += 10**14
+    length_map = build_password_length_map(seed, start, length)
+    result = get_password(seed, start, length, length_map)
     print(f'Day {day()}, Part 2: {result}')
     return result
 
