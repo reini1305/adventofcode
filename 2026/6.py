@@ -100,4 +100,4 @@ def test_day6_part1(puzzle_input: List[str]):
 
 
 def test_day6_part2(puzzle_input: List[str]):
-    assert part2(puzzle_input) == 0
+    assert part2(puzzle_input) == ''

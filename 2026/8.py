@@ -1,5 +1,7 @@
+import math
+
 import pytest
-from typing import Tuple
+from typing import List, Tuple
 from aoc import day
 
 
@@ -16,8 +18,56 @@ def part1(puzzle_input: Tuple[str, int, int]) -> str:
     return result
 
 
+def find_stride(idx, strides):
+    left = 1
+    right = len(strides) - 1
+    res = None
+    while True:
+        if right - left <= 1:
+            res = left
+            break
+        middle = (left + right) // 2
+
+        if strides[middle] == idx:
+            res = middle
+            break
+        elif strides[middle] < idx:
+            left = middle
+        else:
+            right = middle
+    if strides[res] < idx:
+        return res + 1
+
+    return res
+
+
+def char_at(seed, pos, strides):
+    if pos < len(seed):
+        return seed[pos]
+    post_seed_idx = pos - len(seed)
+    cur_stride = find_stride(post_seed_idx, strides)
+    if cur_stride == 1:
+        return seed[0]
+    in_stride_idx = (post_seed_idx - (strides[cur_stride - 1])) - 1
+    original_idx = cur_stride - in_stride_idx - 1
+    return char_at(seed, cur_stride - 1 + original_idx, strides)
+
+
 def part2(puzzle_input: Tuple[str, int, int]) -> str:
+    seed, start, length = puzzle_input
+    start += 10000000000000
     result = ''
+    # calculate necessary step
+    num_chars = 0
+    i = 1
+    strides: List[int] = [None]
+    while num_chars < start + length:
+        num_chars = i * (i + 1) // 2
+        strides.append(num_chars - 1)
+        i += 1
+    for i in range(start-1, start+length-1):
+        result += char_at(seed, i, strides)
+    print(f'Day {day()}, Part 2: {result}')
     return result
 
 
