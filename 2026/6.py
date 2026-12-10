@@ -57,9 +57,13 @@ def part2(input: List[str]) -> str:
         return candidates
 
     def unique_coord(u):
-        candidates = gen_candidates(known['1'], nx.shortest_path_length(nodes, '1', u))
+        candidates = gen_candidates(
+            known['1'],
+            nx.shortest_path_length(nodes, '1', u))
         for k, coord in known.items():
-            candidates &= gen_candidates(coord, nx.shortest_path_length(nodes, k, u))
+            candidates &= gen_candidates(
+                coord,
+                nx.shortest_path_length(nodes, k, u))
             if len(candidates) == 1:
                 return candidates.pop()
         return None

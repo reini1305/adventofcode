@@ -3,7 +3,9 @@ from typing import Callable, List, Set
 from aoc import day
 
 
-def get_reachable(start: str, operations: List[Callable[[str], str]]) -> Set[str]:
+def get_reachable(
+        start: str,
+        operations: List[Callable[[str], str]]) -> Set[str]:
     reachable: Set[str] = set()
     reachable.add(start)
     for op in operations:
@@ -11,7 +13,9 @@ def get_reachable(start: str, operations: List[Callable[[str], str]]) -> Set[str
     return reachable
 
 
-def get_reachable_limited(start: str, operations: List[Callable[[str], str]]) -> Set[str]:
+def get_reachable_limited(
+        start: str,
+        operations: List[Callable[[str], str]]) -> Set[str]:
     reachable: Set[str] = set()
     reachable.add(start)
     for op in operations:

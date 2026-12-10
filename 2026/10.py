@@ -8,10 +8,12 @@ from aoc import day, get_input
 
 
 # returns list of (walls, list(robot, goal))
-def get_grids(input: List[str]) -> List[Tuple[Set[complex], List[Tuple[complex, complex]]]]:
+def get_grids(input: List[str]) -> List[
+      Tuple[Set[complex], List[Tuple[complex, complex]]]]:
     grids: List[Tuple[Set[complex], List[Tuple[complex, complex]]]] = []
 
-    sublists = [list(g) for k, g in groupby(input, key=lambda x: x == '') if not k]
+    sublists = [
+        list(g) for k, g in groupby(input, key=lambda x: x == '') if not k]
     for cur_grid in sublists:
         walls: Set[complex] = set()
         robots: List[complex] = []
@@ -29,7 +31,10 @@ def get_grids(input: List[str]) -> List[Tuple[Set[complex], List[Tuple[complex, 
     return grids
 
 
-def get_shortest_path(walls: Set[complex], robot: complex, goal: complex) -> List[complex]:
+def get_shortest_path(
+        walls: Set[complex],
+        robot: complex,
+        goal: complex) -> List[complex]:
     queue = [[robot]]
     visited = set()
     while queue:
@@ -47,7 +52,9 @@ def get_shortest_path(walls: Set[complex], robot: complex, goal: complex) -> Lis
     return []
 
 
-def get_fewest_instructions(walls: Set[complex], robot_goals: List[Tuple[complex, complex]]) -> int:
+def get_fewest_instructions(
+        walls: Set[complex],
+        robot_goals: List[Tuple[complex, complex]]) -> int:
     num_instructions = 0
     for robot, goal in robot_goals:
         path = get_shortest_path(walls, robot, goal)
@@ -64,7 +71,8 @@ def part1(input: List[str]) -> int:
     return result
 
 
-def get_fewest_simultaneous_instructions(grids: List[Tuple[Set[complex], List[Tuple[complex, complex]]]]) -> int:
+def get_fewest_simultaneous_instructions(
+      grids: List[Tuple[Set[complex], List[Tuple[complex, complex]]]]) -> int:
     total = 1
     for walls, robot_shelters in grids:
         robots = [r[0] for r in robot_shelters]
@@ -90,11 +98,15 @@ def get_fewest_simultaneous_instructions(grids: List[Tuple[Set[complex], List[Tu
             if from_start > seen[state]:
                 continue
             for dir in [1+0j, -1+0j, 1j, -1j]:
-                nxt = frozenset(node + dir if node + dir not in walls else node for node in state)
+                nxt = frozenset(
+                    node + dir if node + dir not in walls else node
+                    for node in state)
                 if seen.get(nxt, from_start + 2) > from_start + 1:
                     seen[nxt] = from_start + 1
                     h = max(dist[p] for p in nxt)
-                    heapq.heappush(heap, (from_start + 1 + h, from_start + 1, nxt))
+                    heapq.heappush(
+                        heap,
+                        (from_start + 1 + h, from_start + 1, nxt))
     return total
 
 

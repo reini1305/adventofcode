@@ -1,6 +1,4 @@
 from bisect import bisect_left
-from functools import cache
-
 import pytest
 from typing import Tuple
 from aoc import day
@@ -24,7 +22,7 @@ def build_password_length_map(seed, start_pos, pass_length):
     total_length = len(seed)
     n = 1
     length_map = [total_length]
-    
+
     while total_length < target_length:
         total_length += n
         length_map.append(total_length)

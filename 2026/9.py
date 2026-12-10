@@ -43,9 +43,11 @@ def fill_grid(grid: List[List[str]]) -> Tuple[List[List[str]], bool]:
             attaches_to_extended: List[complex] = []
             for d in dirs:
                 new_loc = loc + d
-                if grid[int(new_loc.imag)][int(new_loc.real)] in connects_to[d]:
+                if grid[int(new_loc.imag)][int(new_loc.real)] in \
+                   connects_to[d]:
                     attaches_to.append(d)
-                if grid[int(new_loc.imag)][int(new_loc.real)] in connects_to_extended[d]:
+                if grid[int(new_loc.imag)][int(new_loc.real)] in\
+                   connects_to_extended[d]:
                     attaches_to_extended.append(d)
 
             all_chars = set('FL7J-|.')
@@ -79,7 +81,7 @@ def score_grid(input: List[List[str]]) -> int:
     score = 0
     for x in range(len(input[0])):
         for y in range(len(input)):
-            score += scores[input[y][x]] * (1 + (y-1) + 1000 * (x-1) )
+            score += scores[input[y][x]] * (1 + (y-1) + 1000 * (x-1))
     return score
 
 

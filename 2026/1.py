@@ -13,7 +13,8 @@ def inventory(input: List[int], reverse: bool) -> Dict[int, int]:
         inv[item] += 1
 
     return {key: value for key,
-            value in sorted(inv.items(), key=lambda item: item[1], reverse=reverse)}
+            value in sorted(inv.items(),
+                            key=lambda item: item[1], reverse=reverse)}
 
 
 def part1(input: List[int]) -> int:

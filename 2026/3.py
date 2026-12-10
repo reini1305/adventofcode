@@ -37,7 +37,8 @@ def get_rotated_squares(x: int, y: int, input: List[str]) -> int:
                 if (
                     (x - offset_y) >= 0
                     and input[y + offset_y][x + offset_x] == "#"
-                    and input[y + offset_y + offset_x][x + offset_x - offset_y] == "#"
+                    and input[y + offset_y + offset_x]
+                    [x + offset_x - offset_y] == "#"
                     and input[y + offset_x][x - offset_y] == "#"
                 ):
                     squares += 1
