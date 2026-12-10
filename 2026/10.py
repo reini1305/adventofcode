@@ -1,3 +1,5 @@
+from collections import deque
+import heapq
 from itertools import groupby
 
 import pytest
@@ -62,8 +64,43 @@ def part1(input: List[str]) -> int:
     return result
 
 
+def get_fewest_simultaneous_instructions(grids: List[Tuple[Set[complex], List[Tuple[complex, complex]]]]) -> int:
+    total = 1
+    for walls, robot_shelters in grids:
+        robots = [r[0] for r in robot_shelters]
+        shelters = [s[1] for s in robot_shelters]
+        # pre-calculate all distances to all shelters
+        dist = dict.fromkeys(shelters, 0)
+        queue = deque(shelters)
+        while queue:
+            node = queue.popleft()
+            for dir in [1+0j, -1+0j, 1j, -1j]:
+                curr = node + dir
+                if curr not in walls and curr not in dist:
+                    dist[curr] = dist[node] + 1
+                    queue.append(curr)
+        start = frozenset(robots)
+        seen = {start: 0}
+        heap = [(max(dist[p] for p in start), 0, start)]
+        while heap:
+            to_goal, from_start, state = heapq.heappop(heap)
+            if to_goal == from_start:
+                total *= from_start
+                break
+            if from_start > seen[state]:
+                continue
+            for dir in [1+0j, -1+0j, 1j, -1j]:
+                nxt = frozenset(node + dir if node + dir not in walls else node for node in state)
+                if seen.get(nxt, from_start + 2) > from_start + 1:
+                    seen[nxt] = from_start + 1
+                    h = max(dist[p] for p in nxt)
+                    heapq.heappush(heap, (from_start + 1 + h, from_start + 1, nxt))
+    return total
+
+
 def part2(input: List[str]) -> int:
-    result = 0
+    grids = get_grids(input)
+    result = get_fewest_simultaneous_instructions(grids)
     print(f'Day {day()}, Part 2: {result}')
     return result
 
@@ -110,4 +147,4 @@ def test_day10_part1(puzzle_input: List[str]):
 
 
 def test_day10_part2(puzzle_input: List[str]):
-    assert part2(puzzle_input) == 0
+    assert part2(puzzle_input) == 34 * 16 * 21
